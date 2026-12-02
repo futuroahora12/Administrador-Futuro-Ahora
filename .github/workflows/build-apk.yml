@@ -1,4 +1,5 @@
-name: Build Yimmi Kambio Admin APK
+
+name: Build Futuro Ahora Admin APK
 
 on:
   push:
@@ -45,7 +46,7 @@ jobs:
           mkdir -p android/app/src/main/assets
           npx cap sync android
 
-      - name: Apply centered Futuro Ahora app icon
+      - name: Apply Futuro Ahora Admin app icon
         run: |
           curl -fsSL "https://i.postimg.cc/qqPkkZH3/20261116-035439-0000.png" -o /tmp/futuro_logo_raw.png
 
@@ -72,14 +73,20 @@ jobs:
             printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFFFFF</color>\n</resources>\n' > android/app/src/main/res/values/ic_launcher_background.xml
           fi
 
-      - name: Build Debug APK
+      - name: Build Futuro Ahora Admin APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK artifact
+      - name: Rename APK
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/Futuro-Ahora-Admin.apk
+
+      - name: Upload Futuro Ahora Admin APK
         uses: actions/upload-artifact@v4
         with:
-          name: Yimmi-Kambio-Admin-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Futuro-Ahora-Admin-APK
+          path: release/Futuro-Ahora-Admin.apk
+          retention-days: 30
